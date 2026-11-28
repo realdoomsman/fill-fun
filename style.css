@@ -638,7 +638,7 @@ kbd {
 }
 .salon-end {
   max-width: 1440px;
-  margin: 8vh auto 0;
+  margin: 5vh auto 0;
   display: flex;
   gap: 28px;
   justify-content: center;
@@ -693,7 +693,7 @@ kbd {
   text-wrap: balance;
   display: grid;
   place-items: center;
-  padding: 12%;
+  padding: 9%;
   text-align: center;
   font-family: var(--serif);
   font-style: italic;

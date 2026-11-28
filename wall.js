@@ -135,10 +135,14 @@
     var colW = (W - gap * (cols - 1)) / cols;
     var heights = [];
     for (var c = 0; c < cols; c++) heights.push(0);
+    // on a thin, padded wall the few real fills hang big and the empty frames step back
+    var real = items.filter(function (it) { return !it.empty; }).length;
+    var padded = real < items.length;
     items.forEach(function (it) {
       if (!it.el) return;
       var h = it.look.h;
-      var span = (it.featured || it.invite) ? 2 : 1;
+      var lead = !it.empty && padded && real <= 3;
+      var span = (it.featured || lead || (it.invite && real === 0)) ? 2 : 1;
       var best = 0, bestTop = Infinity;
       for (var c = 0; c <= cols - span; c++) {
         var top = 0;
@@ -146,7 +150,9 @@
         if (top < bestTop - 0.5) { bestTop = top; best = c; }
       }
       var slot = colW * span + gap * (span - 1);
-      var scale = span === 2 ? 0.86 + (h >>> 7) % 12 / 100 : 0.64 + (h >>> 7) % 37 / 100;
+      var scale = span === 2 ? 0.86 + (h >>> 7) % 12 / 100
+        : (padded && !it.empty) ? 0.86 + (h >>> 7) % 14 / 100
+        : 0.64 + (h >>> 7) % 37 / 100;
       var w = Math.round(slot * scale);
       var x = best * (colW + gap) + (slot - w) * (((h >>> 11) % 100) / 100);
       var vgap = bestTop === 0 ? ((h >>> 17) % 24) : gap + ((h >>> 17) % 26);
@@ -217,6 +223,15 @@
     return list;
   }
 
+  // a salon with a handful of pictures looks abandoned. until enough real fills hang,
+  // empty frames fill the wall after them (one of them is the invitation); they thin out as fills arrive.
+  var PAD_BELOW = 12;
+  var HANG_FULL = 14;
+  function padding(real) {
+    if (MOCK || real >= PAD_BELOW) return [];
+    return emptyHang().slice(0, Math.max(4, HANG_FULL - real));
+  }
+
   function first() {
     loading = true;
     var pending = readPending();
@@ -229,15 +244,15 @@
       var still = pending.filter(function (p) { return !ids[String(p.id)]; });
       if (still.length !== pending.length) writePending(still);
       append(still.map(pendingItem));
-      if (fills.length) append(fills.map(toItem));
-      else append(emptyHang());
+      append(fills.map(toItem));
+      append(padding(still.length + fills.length));
       next = data.next != null ? data.next : null;
       setCount(data.total != null ? data.total : fills.length);
       collectTitles(fills);
     }).catch(function () {
       apiUp = false;
       append(pending.map(pendingItem));
-      append(emptyHang());
+      append(padding(pending.length));
       next = null;
       setCount(0);
     }).then(function () {
@@ -366,6 +381,10 @@
     items.unshift(it);
     hang.insertBefore(buildFrame(it), hang.firstChild);
     it.el.classList.add("is-new");
+    // the new fill takes the place of one empty frame (never the invitation)
+    for (var i = items.length - 1; i >= 0; i--) {
+      if (items[i].empty && !items[i].invite) { items[i].el.remove(); items.splice(i, 1); break; }
+    }
     layout();
   }
 
