@@ -1,21 +1,21 @@
-// the wall: My Pictures, a fridge full of everyone's $FILL.
+// the wall: everyone's $FILL, canvases leaning in a row like a gallery before the hang.
 (function () {
   "use strict";
 
-  var P = window.FILLPX, FILL = window.FILL;
+  var P = window.FILLPX, UI = window.UI;
   var PENDING_KEY = "fill.pending";
   var PAGE = 60;
   var mockParam = /[?&]mock=(\d+)/.exec(location.search);
   var MOCK = mockParam ? (+mockParam[1] === 1 ? 30 : Math.min(60, +mockParam[1])) : 0;
 
-  var fridge = document.querySelector("[data-fridge]");
-  if (!fridge) return;
+  var grid = document.querySelector("[data-grid]");
+  if (!grid) return;
   var countEl = document.querySelector("[data-count]");
   var nounEl = document.querySelector("[data-count-noun]");
   var subEl = document.querySelector("[data-wall-sub]");
-  var statusEl = document.querySelector("[data-wall-status]");
   var moreBtn = document.querySelector("[data-more]");
   var sentinel = document.querySelector("[data-sentinel]");
+  var el = UI.el;
 
   var items = [];      // { id, title, by, featured, src, pending, empty, el }
   var next = null;
@@ -24,6 +24,7 @@
   var titleListeners = [];
   var approvedTitles = [];
   var viewList = null;
+  var viewer = null;
 
   function hash(s) {
     s = String(s);
@@ -32,7 +33,6 @@
     h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); h ^= h >>> 15;
     return h >>> 0;
   }
-  var el = FILL.el;
   function pngUrl(id) { return window.API_BASE + "/api/fills/" + encodeURIComponent(id) + ".png"; }
 
   // ---------- pending (the visitor's own fills, kept locally) ----------
@@ -49,49 +49,42 @@
     try { localStorage.removeItem(PENDING_KEY); } catch (e) {}
   }
 
-  // ---------- polaroids ----------
-
-  var WIDTHS = [176, 196, 214, 232, 188, 204];
-  var HOLDERS = ["pin", "tape", "pin", "magnet", "tape"];
-  var PINS = ["#ff0000", "#0000ff", "#ffff00", "#00ff00", "#ff00ff", "#ff8040"];
+  // ---------- canvases ----------
 
   var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
     var k = 0;
     es.forEach(function (e) {
       if (!e.isIntersecting) return;
-      e.target.style.setProperty("--d", (k++ * 70) + "ms");
-      e.target.classList.add("is-in");
+      e.target.style.setProperty("--d", (k++ * 60) + "ms");
+      e.target.classList.add("in");
       io.unobserve(e.target);
     });
-  }, { rootMargin: "0px 0px -40px 0px" }) : null;
+  }, { rootMargin: "0px 0px -8% 0px" }) : null;
 
   function build(item) {
     var h = hash(item.id);
-    var b = el("button", "pol");
+    var li = el("li", "piece");
+    li.style.setProperty("--tilt", ((((h >>> 4) % 31) - 15) / 10) + "deg");
+    if (item.featured) li.classList.add("piece--big");
+    var b = el("button", "piece-btn");
     b.type = "button";
-    var w = WIDTHS[h % WIDTHS.length];
-    if (item.featured) { w = 300; b.classList.add("pol--big"); }
-    b.style.setProperty("--w", w + "px");
-    b.style.setProperty("--rot", (((h >>> 4) % 15) - 7) + "deg");
-    b.style.setProperty("--dy", ((h >>> 9) % 26) + "px");
-    b.style.setProperty("--dx", (((h >>> 13) % 17) - 8) + "px");
-    var holder = HOLDERS[(h >>> 17) % HOLDERS.length];
-    var hold = el("span", "hold hold--" + holder);
-    hold.setAttribute("aria-hidden", "true");
-    hold.style.setProperty("--pin", PINS[(h >>> 21) % PINS.length]);
-    hold.style.setProperty("--trot", (((h >>> 23) % 21) - 10) + "deg");
-    b.appendChild(hold);
-    var pic = el("span", "pol-pic");
-    b.appendChild(pic);
-    var cap = el("span", "pol-cap");
+    var cvs = el("span", "piece-canvas");
+    b.appendChild(cvs);
+    var cap = el("span", "piece-cap");
     b.appendChild(cap);
 
-    if (item.empty) {
-      b.classList.add("pol--empty");
-      pic.appendChild(el("span", "pol-q", "?"));
+    if (item.invite) {
+      li.classList.add("piece--empty", "piece--big", "piece--invite");
+      li.style.setProperty("--tilt", "-.6deg");
+      cvs.appendChild(el("span", "invite-big", "the first one is urs."));
+      cvs.appendChild(el("span", "invite-small", "click to fill it"));
+      b.setAttribute("aria-label", "the first one is urs. click to fill it. takes u to the easel.");
+      b.addEventListener("click", function () { if (window.FILLEASEL) window.FILLEASEL.open(); });
+    } else if (item.empty) {
+      li.classList.add("piece--empty");
       cap.textContent = "this one's empty. fill it.";
-      b.setAttribute("aria-label", "this one's empty. fill it. opens paint.");
-      b.addEventListener("click", function () { if (FILL.desk) FILL.desk.turn(); });
+      b.setAttribute("aria-label", "this one's empty. fill it. takes u to the easel.");
+      b.addEventListener("click", function () { if (window.FILLEASEL) window.FILLEASEL.open(); });
     } else {
       var img = new Image();
       img.alt = "";
@@ -99,20 +92,29 @@
       img.decoding = "async";
       img.width = img.height = 512;
       img.src = item.src;
-      pic.appendChild(img);
+      cvs.appendChild(img);
       cap.appendChild(document.createTextNode("my $FILL is "));
       cap.appendChild(el("b", null, item.title));
-      if (item.by) b.appendChild(el("span", "pol-by", "by " + item.by));
+      if (item.by) b.appendChild(el("span", "piece-by", "by " + item.by));
+      if (item.pending) {
+        li.classList.add("piece--pending");
+        b.appendChild(el("span", "piece-tag", "pending. only u can see it for now."));
+      }
       b.setAttribute("aria-label", "my $FILL is " + item.title + (item.by ? ", by " + item.by : "") + ". open it.");
       b.addEventListener("click", function () { openViewer(item); });
-      if (item.pending) {
-        b.classList.add("pol--pending");
-        b.appendChild(el("span", "pol-tag", "pending"));
-      }
     }
-    item.el = b;
-    if (io) io.observe(b); else b.classList.add("is-in");
-    return b;
+    li.appendChild(b);
+    // once minting is on, approved fills carry nft: { asset, url }; a link can't live inside the button
+    if (item.nft) {
+      var a = el("a", "piece-nft", "nft");
+      a.href = item.nft;
+      a.target = "_blank";
+      a.rel = "noopener";
+      li.appendChild(a);
+    }
+    item.el = li;
+    if (io) io.observe(li); else li.classList.add("in");
+    return li;
   }
 
   function append(list) {
@@ -120,19 +122,14 @@
     list.forEach(function (it) {
       items.push(it);
       frag.appendChild(build(it));
-      if (viewList && !it.empty) viewList.push(view(it));
+      if (viewList && !it.empty) { viewList.push(view(it)); if (viewer) viewer.refresh(); }
     });
-    fridge.appendChild(frag);
-    syncStatus();
-  }
-  function syncStatus() {
-    var n = items.filter(function (it) { return !it.empty; }).length;
-    statusEl.textContent = n + " object(s)";
+    grid.appendChild(frag);
   }
 
   // ---------- count ----------
 
-  // the count is everyone approved plus the visitor's own pending ones (they are on this fridge too)
+  // everyone approved, plus the visitor's own pending ones (they hang on this wall too)
   var approvedTotal = 0;
   function setCount(n) {
     if (n != null) approvedTotal = n;
@@ -141,7 +138,7 @@
     countEl.textContent = Number(total).toLocaleString("en-US");
     nounEl.textContent = total === 1 ? "version" : "versions";
     if (mine && !approvedTotal) subEl.textContent = "urs is up first. a curator walks by soon.";
-    else if (!total) subEl.textContent = apiUp ? "none on the fridge yet. the first one is urs." : "the fridge is quiet right now. urs still counts.";
+    else if (!total) subEl.textContent = apiUp ? "nothing on the wall yet. the first one is urs." : "the wall is quiet right now. urs still counts.";
     else subEl.textContent = "every version counts. there is no official version.";
   }
 
@@ -159,19 +156,33 @@
     });
   }
   function toItem(f) {
-    return { id: f.id, title: String(f.title || ""), by: String(f.by || ""), featured: !!f.featured, src: f.src || pngUrl(f.id) };
+    return {
+      id: f.id, title: String(f.title || ""), by: String(f.by || f.wallet_short || ""), featured: !!f.featured, src: f.src || pngUrl(f.id),
+      nft: f.nft && /^https:\/\//.test(String(f.nft.url || "")) ? String(f.nft.url) : ""
+    };
   }
   function pendingItem(p) {
     return { id: p.id, title: p.title, by: p.by || "", src: p.png, pending: true };
   }
 
-  // a fridge with three drawings on it looks abandoned: blank polaroids fill it up to 12, and thin out as fills arrive
-  var PAD_TO = 12;
+  // an empty wall gets one big invitation and a few blanks around it; a thin wall is padded to 8 canvases.
+  // blank ones thin out as fills arrive.
+  var PAD_TO = 8;
   function padding(real) {
-    if (real >= PAD_TO) return [];
     var list = [];
-    for (var i = 0, n = Math.max(3, PAD_TO - real); i < n; i++) list.push({ id: "empty-" + i, empty: true });
+    if (real === 0) {
+      list.push({ id: "invite", empty: true, invite: true });
+      for (var j = 0; j < 6; j++) list.push({ id: "empty-" + j, empty: true });
+      return list;
+    }
+    for (var i = 0, n = Math.max(0, PAD_TO - real); i < n; i++) list.push({ id: "empty-" + i, empty: true });
     return list;
+  }
+  // drop every blank canvas and lay out fresh ones for the current number of real fills
+  function repad() {
+    items.filter(function (it) { return it.empty; }).forEach(function (it) { it.el.remove(); });
+    items = items.filter(function (it) { return !it.empty; });
+    append(padding(items.length));
   }
 
   function first() {
@@ -187,14 +198,14 @@
       if (still.length !== pending.length) writePending(still);
       append(still.map(pendingItem));
       append(fills.map(toItem));
-      append(padding(still.length + fills.length));
+      repad();
       next = data.next != null ? data.next : null;
       setCount(data.total != null ? data.total : fills.length);
       collectTitles(fills);
     }).catch(function () {
       apiUp = false;
       append(pending.map(pendingItem));
-      append(padding(pending.length));
+      repad();
       next = null;
       setCount(0);
     }).then(function () {
@@ -210,12 +221,8 @@
       var have = {};
       items.forEach(function (it) { have[String(it.id)] = true; });
       var fills = ((data && data.fills) || []).filter(function (f) { return !have[String(f.id)]; });
-      // new fills go before the blank polaroids
-      var blanks = items.filter(function (it) { return it.empty; });
-      blanks.forEach(function (b) { b.el.remove(); });
-      items = items.filter(function (it) { return !it.empty; });
       append(fills.map(toItem));
-      append(blanks.slice(0, Math.max(0, PAD_TO - items.length)));
+      repad();
       next = data.next != null ? data.next : null;
       collectTitles(fills);
     }).catch(function () {
@@ -241,23 +248,24 @@
     if (approvedTitles.length) titleListeners.forEach(function (fn) { fn(approvedTitles.slice()); });
   }
 
-  // ---------- viewer ----------
+  // ---------- the big view ----------
 
   function view(item) {
-    var cap = el("div");
-    cap.appendChild(el("p", "dlg-quote", "my $FILL is " + item.title));
-    var by = el("p", "view-by", "by " + (item.by || "anonymous") + "  ·  no. " + item.id);
-    cap.appendChild(by);
-    cap.appendChild(el("p", item.pending ? "view-state is-pending" : "view-state",
-      item.pending ? "pending. a curator walks by soon. only u can see it for now." : "on the fridge."));
-    return { title: "my $FILL is " + item.title, src: item.src, alt: "my $FILL is " + item.title, caption: cap, pixel: true };
+    var body = el("div");
+    body.appendChild(el("p", "view-title", "my $FILL is " + item.title));
+    body.appendChild(el("p", "view-by", "by " + (item.by || "anonymous")));
+    if (item.pending) body.appendChild(el("p", "view-note", "pending. a curator walks by soon. only u can see it for now."));
+    return { src: item.src, alt: "my $FILL is " + item.title, body: body, pixel: true };
   }
   function openViewer(item) {
     var real = items.filter(function (it) { return !it.empty; });
     viewList = real.map(view);
-    FILL.viewer({
-      list: viewList, index: Math.max(0, real.indexOf(item)), more: more, titleIcon: "img/icons/my-pictures.png",
-      onClose: function () { viewList = null; if (item.el) item.el.focus({ preventScroll: true }); }
+    viewer = UI.viewer({
+      list: viewList, index: Math.max(0, real.indexOf(item)), more: more,
+      onClose: function () {
+        viewList = viewer = null;
+        if (item.el) item.el.querySelector("button").focus({ preventScroll: true });
+      }
     });
   }
 
@@ -270,19 +278,15 @@
     var it = pendingItem(fill);
     items.unshift(it);
     var node = build(it);
-    node.classList.add("is-new");
-    fridge.insertBefore(node, fridge.firstChild);
-    // the new fill takes the place of one blank polaroid
-    for (var i = items.length - 1; i >= 0; i--) {
-      if (items[i].empty) { items[i].el.remove(); items.splice(i, 1); break; }
-    }
-    syncStatus();
+    node.classList.add("piece--new");
+    grid.insertBefore(node, grid.firstChild);
+    // the blank canvases re-lay around it (the big invitation goes once there's a real one)
+    repad();
     setCount();
   }
 
-  FILL.wall = {
+  window.FILLWALL = {
     addPending: addPending,
-    titles: function () { return approvedTitles.slice(); },
     onTitles: function (fn) {
       titleListeners.push(fn);
       if (approvedTitles.length) fn(approvedTitles.slice());

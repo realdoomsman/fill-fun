@@ -3,314 +3,245 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>$FILL - untitled - Paint</title>
-<meta name="description" content="$FILL is an untitled ms paint file on solana. no image. no lore. no story we tell you. it's whatever u believe it is. u get the bucket.">
+<title>$FILL - it's whatever u believe it is.</title>
+<meta name="description" content="$FILL is blank on purpose. no image. no lore. no story we tell u. it's whatever u believe it is. fill it.">
 <link rel="canonical" href="https://fill.fun/">
-<meta name="theme-color" content="#008080">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="fill.fun">
 <meta property="og:url" content="https://fill.fun/">
 <meta property="og:title" content="$FILL - it's whatever u believe it is.">
-<meta property="og:description" content="an untitled ms paint file. the paint bucket is called fill. u get the bucket.">
+<meta property="og:description" content="a blank canvas on an easel. everyone fills it with their own version. fill it.">
 <meta property="og:image" content="https://fill.fun/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="the $FILL wordmark next to an untitled ms paint window">
+<meta property="og:image:alt" content="a blank white canvas on a wooden easel">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="$FILL - it's whatever u believe it is.">
-<meta name="twitter:description" content="an untitled ms paint file. the paint bucket is called fill. u get the bucket.">
+<meta name="twitter:description" content="a blank canvas on an easel. everyone fills it with their own version. fill it.">
 <meta name="twitter:image" content="https://fill.fun/img/og.png">
 <link rel="icon" href="img/favicon.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preload" href="vendor/98/ms_sans_serif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="vendor/98/ms_sans_serif_bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vendor/98/98.css">
+<link rel="preload" href="fonts/ComicNeue-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fill.css">
+<script>document.documentElement.classList.add("js");</script>
 <script src="config.js"></script>
-<script>try { if (!sessionStorage.getItem("fill.booted")) document.documentElement.classList.add("boot"); } catch (e) {}</script>
 <script src="js/pixels.js" defer></script>
-<script src="js/win.js" defer></script>
-<script src="js/demo.js" defer></script>
-<script src="js/paint.js" defer></script>
+<script src="js/ui.js" defer></script>
+<script src="js/easel.js" defer></script>
 <script src="js/wall.js" defer></script>
-<script src="js/desktop.js" defer></script>
+<script src="js/wallet.js" defer></script>
+<script src="js/page.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#ur-turn">skip to paint</a>
-<div class="bootscreen" data-boot aria-hidden="true">
-  <img class="boot-img" src="img/boot.png" width="640" height="400" alt="">
-  <div class="boot-bar"><span data-boot-bar></span></div>
-  <p class="boot-text">starting $FILL 95... (click to skip)</p>
-</div>
 
-<main class="desktop">
+<header class="top">
+  <a class="top-name" href="#">fill</a>
+  <nav class="top-nav" aria-label="sections">
+    <a href="#wall">the wall</a>
+    <a href="#history">history</a>
+    <a href="#nfts">nfts</a>
+    <a href="#" data-x hidden>x</a>
+    <a href="#" data-pump hidden>buy</a>
+    <button type="button" class="chip" data-ca title="contract address">$FILL · <span data-ca-text>soon</span></button>
+  </nav>
+</header>
 
-  <!-- 1. boot -->
-  <section class="scene scene-hero" id="top" aria-label="$FILL">
-    <nav class="icons" aria-label="desktop">
-      <a class="icon" href="#ur-turn" data-turn><img src="img/icons/paint.png" width="64" height="64" alt=""><span>Paint</span></a>
-      <a class="icon" href="#manifesto"><img src="img/icons/notepad.png" width="64" height="64" alt=""><span>manifesto.txt</span></a>
-      <a class="icon" href="#comic"><img src="img/icons/file-bmp.png" width="64" height="64" alt=""><span>every_coin.bmp</span></a>
-      <a class="icon" href="#history"><img src="img/icons/folder.png" width="64" height="64" alt=""><span>of_nothing</span></a>
-      <a class="icon" href="#wall"><img src="img/icons/my-pictures.png" width="64" height="64" alt=""><span>My Pictures</span></a>
-      <a class="icon" href="#bin"><img src="img/icons/recycle-full.png" width="64" height="64" alt="" data-bin-icon><span>Recycle Bin</span></a>
-    </nav>
+<main>
 
-    <div class="hero-copy">
-      <h1 class="wordmark boil"><img src="img/wordmark-1.png" width="1200" height="400" alt="$FILL"><img src="img/wordmark-2.png" width="1200" height="400" alt=""><img src="img/wordmark-3.png" width="1200" height="400" alt=""></h1>
-      <p class="hero-tag scrawl">it's whatever u believe it is.</p>
-      <p class="hero-sub">an untitled ms paint file on solana. no image. no lore. no story we tell u. the paint bucket is literally called fill, and u get the bucket.</p>
-      <div class="ca-box">
-        <label class="ca-label" for="ca">CA:</label>
-        <output id="ca" class="ca-field" data-ca>soon</output>
-        <button type="button" class="ca-copy" data-ca-copy disabled>copy</button>
-      </div>
-      <div class="hero-btns">
-        <a class="btn95 btn95--big" href="#" data-pump hidden>buy $FILL</a>
-        <a class="btn95 btn95--big" href="#" data-x hidden>x</a>
-        <a class="btn95 btn95--big" href="#wall">the wall</a>
+  <!-- 1. the easel -->
+  <section class="hero" id="easel" aria-label="the easel">
+    <div class="easel" data-easel>
+      <svg class="easel-art" viewBox="280 215 440 690" aria-hidden="true">
+        <defs><filter id="floor" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+        <ellipse cx="500" cy="884" rx="200" ry="14" fill="#000" opacity=".12" filter="url(#floor)"/>
+        <g class="easel-legs">
+          <line x1="500" y1="230" x2="330" y2="860" stroke="#784818" stroke-width="34"/>
+          <line x1="500" y1="230" x2="670" y2="860" stroke="#784818" stroke-width="34"/>
+          <line x1="500" y1="230" x2="500" y2="880" stroke="#b07030" stroke-width="30"/>
+          <line x1="500" y1="230" x2="330" y2="860" stroke="#b07030" stroke-width="22"/>
+          <line x1="500" y1="230" x2="670" y2="860" stroke="#b07030" stroke-width="22"/>
+        </g>
+        <rect x="304" y="644" width="392" height="24" fill="#b07030" stroke="#000" stroke-width="8"/>
+        <rect x="316" y="256" width="368" height="378" fill="#fff" stroke="#000" stroke-width="12"/>
+      </svg>
+      <div class="easel-canvas">
+        <canvas width="512" height="512" data-canvas aria-label="the canvas on the easel. click it to paint."></canvas>
+        <img class="bucket" src="img/bucket-pour-1.png" width="64" height="64" alt="" data-bucket hidden>
       </div>
     </div>
 
-    <div class="slot slot-hero" data-slot="hero">
-      <div class="window paint" id="demo" data-win="untitled - Paint" data-demo>
-        <div class="title-bar">
-          <div class="title-bar-text"><img src="img/icons/paint.png" alt="" class="tb-ico">untitled - Paint</div>
-          <div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button></div>
-        </div>
-        <div class="menubar" aria-hidden="true">
-          <span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>I</u>mage</span><span><u>O</u>ptions</span><span><u>H</u>elp</span>
-        </div>
-        <div class="paint-body">
-          <div class="toolbox" data-toolbox aria-hidden="true"></div>
-          <div class="paint-scroll">
-            <div class="paint-stage">
-              <canvas width="512" height="512" data-demo-canvas role="img" aria-label="an untitled ms paint canvas filling itself in"></canvas>
-              <img class="bucket-cursor" src="img/bucket-pour-1.png" width="64" height="64" alt="" data-bucket hidden>
-            </div>
-          </div>
-        </div>
-        <div class="palette" data-palette aria-hidden="true"></div>
-        <div class="status-bar">
-          <p class="status-bar-field status-caption" data-caption aria-live="off">$FILL is ____</p>
-          <p class="status-bar-field status-xy" data-xy></p>
-        </div>
-        <button type="button" class="btn95 btn95--big btn-turn" data-turn-here>ur turn</button>
+    <h1 class="tagline">it's whatever u believe it is.</h1>
+    <p class="mine" aria-live="polite">my $FILL is <span class="mine-blank" data-mine>____</span><span class="caret" aria-hidden="true"></span></p>
+    <p class="hint" data-hint>
+      <svg class="arrow" viewBox="0 0 50 70" aria-hidden="true"><path d="M12 64 C 2 50, 27 40, 26 8" fill="none" stroke="#b07030" stroke-width="4" stroke-linecap="round"/><path d="M15 19 L 26 6 L 36 18" fill="none" stroke="#b07030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <button type="button" class="link" data-open><span class="on-mouse">click</span><span class="on-touch">tap</span> the canvas to fill it</button>
+    </p>
+
+    <div class="tray" data-tray hidden>
+      <div class="tray-row" role="toolbar" aria-label="tools">
+        <button type="button" class="tool" data-tool="fill" aria-pressed="true">bucket</button>
+        <button type="button" class="tool" data-tool="brush" aria-pressed="false">brush</button>
+        <button type="button" class="tool" data-tool="eraser" aria-pressed="false">eraser</button>
+        <span class="tray-sep" aria-hidden="true"></span>
+        <button type="button" class="tool size" data-size="0" aria-pressed="false" aria-label="small">s</button>
+        <button type="button" class="tool size" data-size="1" aria-pressed="true" aria-label="medium">m</button>
+        <button type="button" class="tool size" data-size="2" aria-pressed="false" aria-label="large">l</button>
       </div>
+      <div class="dots" data-dots role="group" aria-label="paint"></div>
+      <div class="tray-row">
+        <button type="button" class="tool" data-undo disabled>undo</button>
+        <button type="button" class="tool" data-redo disabled>redo</button>
+        <button type="button" class="tool" data-clear>clear</button>
+        <span class="tray-sep" aria-hidden="true"></span>
+        <button type="button" class="tool" data-done>put the brush down</button>
+        <button type="button" class="btn" data-hang>hang it</button>
+      </div>
+      <form class="hang" data-form hidden novalidate>
+        <label class="hang-line">my $FILL is <input type="text" data-title maxlength="60" autocomplete="off" spellcheck="false" placeholder="____" aria-label="my $FILL is"></label>
+        <label class="hang-line hang-by">by <input type="text" data-by maxlength="24" autocomplete="off" spellcheck="false" placeholder="ur name or @handle (optional)" aria-label="by"></label>
+        <div class="wallet" data-wallet hidden>
+          <p class="wallet-off" data-wallet-off><button type="button" class="link" data-connect>connect wallet to mint it as an NFT</button></p>
+          <p class="wallet-pick" data-wallet-pick hidden></p>
+          <p class="wallet-on" data-wallet-on hidden><span data-wallet-short></span> <button type="button" class="link" data-disconnect>disconnect</button></p>
+          <p class="wallet-none" data-wallet-none hidden><span class="on-mouse">no solana wallet in this browser. it still goes on the wall.</span><a class="on-touch" href="#" data-phantom>open in phantom</a></p>
+        </div>
+        <p class="consent">holders of 1,000,000 $FILL get their drawing minted as an NFT to their wallet when it's approved. one per wallet. no wallet = it still goes on the wall.</p>
+        <p class="hang-btns"><button type="submit" class="btn" data-submit>hang it</button> <button type="button" class="link" data-cancel>back to drawing</button></p>
+        <p class="say" data-say role="status"></p>
+      </form>
+    </div>
+
+    <div class="hung" data-hung hidden>
+      <p class="hung-title">hung on the wall. a curator walks by soon.</p>
+      <p class="hung-nft" data-hung-nft hidden></p>
+      <p class="hung-links"><a href="#" target="_blank" rel="noopener" data-post>post it to x</a> <a href="#" data-keep>keep a copy</a> <a href="#wall" data-see>see it on the wall</a> <button type="button" class="link" data-again>fill another</button></p>
     </div>
   </section>
-
-  <div class="marquee" aria-label="what $FILL is">
-    <div class="marquee-track" data-marquee></div>
-  </div>
 
   <!-- 2. manifesto -->
-  <section class="scene scene-manifesto" id="manifesto" aria-label="manifesto">
-    <p class="scrawl note note--l">the manifesto. nobody is typing this.</p>
-    <div class="window notepad" data-win="manifesto.txt">
-      <div class="title-bar">
-        <div class="title-bar-text"><img src="img/icons/notepad.png" alt="" class="tb-ico">manifesto.txt - Notepad</div>
-        <div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button></div>
-      </div>
-      <div class="menubar" aria-hidden="true"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>S</u>earch</span><span><u>H</u>elp</span></div>
-      <div class="notepad-body">
-<pre data-type>memecoins stopped being memecoins.
-everyone's chasing the perfect image, the perfect ticker, the perfect fees, the perfect launchpad.
-but everybody's perfect coin is different.
-
-a banana taped to a wall sold for $6.2M.
-an empty room drew a crowd.
-4 minutes of silence became music.
-art was never about the thing. it's about who believes in it.
-
-$FILL is blank on purpose.
-no image. no lore. no story we tell you.
-it's whatever you believe it is.
-
-<b>fill it.</b></pre>
-      </div>
+  <section class="sec manifesto" aria-labelledby="l-manifesto">
+    <p class="label rise" id="l-manifesto">the manifesto</p>
+    <div class="stanza">
+      <p class="m m-l rise">memecoins stopped being memecoins.</p>
+      <p class="m m-s rise">everyone's chasing the perfect image, the perfect ticker, the perfect fees, the perfect launchpad.</p>
+      <p class="m m-m rise">but everybody's perfect coin is <span class="swipe">different</span>.</p>
     </div>
+    <div class="stanza">
+      <p class="m m-l rise">a banana taped to a wall sold for <span class="swipe">$6.2M</span>.</p>
+      <p class="m m-s rise">an empty room drew a crowd.</p>
+      <p class="m m-s rise">4 minutes of silence became music.</p>
+      <p class="m m-l rise">art was never about <span class="swipe">the thing</span>.</p>
+      <p class="m m-m rise">it's about who believes in it.</p>
+    </div>
+    <div class="stanza">
+      <p class="m m-l rise">$FILL is <span class="swipe">blank on purpose</span>.</p>
+      <p class="m m-s rise">no image. no lore. no story we tell you.</p>
+      <p class="m m-m rise">it's whatever you believe it is.</p>
+    </div>
+    <p class="m m-xl rise"><a href="#easel">fill it.</a></p>
   </section>
 
-  <!-- 3. the comic -->
-  <section class="scene scene-comic" id="comic" aria-label="every coin">
-    <p class="scrawl note note--r">every coin rn.</p>
-    <div class="window viewer" data-win="every_coin.bmp">
-      <div class="title-bar">
-        <div class="title-bar-text"><img src="img/icons/file-bmp.png" alt="" class="tb-ico">every_coin.bmp - Image Viewer</div>
-        <div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button></div>
-      </div>
-      <div class="menubar" aria-hidden="true"><span><u>F</u>ile</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
-      <div class="viewer-body">
-        <button type="button" class="viewer-pic" data-zoom="img/comic/every-coin.png" data-zoom-title="every_coin.bmp" aria-label="every coin, a 4 panel comic. open it big.">
-          <img src="img/comic/every-coin.png" width="1600" height="1600" loading="lazy" alt="panel 1: a guy holds a sign, this is a dog coin. the crowd says ok. panel 2: this is an ai agent coin with staking and a roadmap. the crowd is asleep. panel 3: the guy sweats holding 40 signs: perfect image, perfect ticker, low fees, utility. the crowd says boo. panel 4: a blank canvas on an easel with a paint bucket. the crowd: it's a dog. no it's my rent. it's the moon. it's whatever i believe it is.">
-        </button>
-      </div>
-      <div class="status-bar">
-        <p class="status-bar-field">every_coin.bmp</p>
-        <p class="status-bar-field">1600 x 1600</p>
-        <p class="status-bar-field">click to zoom</p>
-      </div>
-    </div>
+  <!-- 3. every other coin -->
+  <section class="sec others" aria-labelledby="l-others">
+    <p class="label rise" id="l-others">every other coin</p>
+    <h2 class="h rise">every other coin is trying so hard:</h2>
+    <ul class="strikes" data-strikes>
+      <li><span class="strike">perfect image</span></li>
+      <li><span class="strike">perfect ticker</span></li>
+      <li><span class="strike">low fees</span></li>
+      <li><span class="strike">roadmap v4</span></li>
+      <li><span class="strike">ai agent with staking</span></li>
+      <li><span class="strike">utility</span></li>
+      <li><span class="strike">partnerships (soon)</span></li>
+    </ul>
+    <p class="ours rise">$FILL: <span class="blank-blink">____</span></p>
   </section>
 
   <!-- 4. history -->
-  <section class="scene scene-history" id="history" aria-label="the history of nothing">
-    <p class="scrawl note note--l">it's been done before. by actual artists.</p>
-    <div class="window explorer" data-win="of_nothing">
-      <div class="title-bar">
-        <div class="title-bar-text"><img src="img/icons/folder.png" alt="" class="tb-ico">C:\history\of_nothing</div>
-        <div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button></div>
-      </div>
-      <div class="menubar" aria-hidden="true"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
-      <div class="addressbar"><span>Address</span><span class="addr-field"><img src="img/icons/folder.png" alt="">C:\history\of_nothing\</span></div>
-      <ul class="files" data-history>
-        <li><button type="button" data-file="mona" data-name="mona_lisa.bmp" data-year="1911" data-who="Louvre, Paris" data-work="Mona Lisa (missing)" data-line="louvre, 1911. someone stole the mona lisa. when the museum reopened, crowds lined up to stare at the empty wall where it used to hang. kafka was one of them. the theft is what made it the most famous painting on earth."><img src="img/history/mona.png" width="800" height="600" loading="lazy" alt=""><span>mona_lisa.bmp</span></button></li>
-        <li><button type="button" data-file="white-on-white" data-name="white_on_white.bmp" data-year="1918" data-who="Kazimir Malevich" data-work="Suprematist Composition: White on White" data-line="a white square on a white canvas. it hangs at MoMA."><img src="img/history/white-on-white.png" width="800" height="600" loading="lazy" alt=""><span>white_on_white.bmp</span></button></li>
-        <li><button type="button" data-file="cage" data-name="4_33.bmp" data-year="1952" data-who="John Cage" data-work="4′33″" data-line="a pianist sits down and plays nothing for 4 minutes 33 seconds. the music is whatever the room makes." data-extra="play"><img src="img/history/cage.png" width="800" height="600" loading="lazy" alt=""><span>4_33.bmp</span></button></li>
-        <li><button type="button" data-file="erased" data-name="erased.bmp" data-year="1953" data-who="Robert Rauschenberg" data-work="Erased de Kooning Drawing" data-line="he asked de kooning for a drawing, then spent weeks erasing it. SFMOMA owns what's left."><img src="img/history/erased.png" width="800" height="600" loading="lazy" alt=""><span>erased.bmp</span></button></li>
-        <li><button type="button" data-file="void" data-name="the_void.bmp" data-year="1958" data-who="Yves Klein" data-work="The Void (Le Vide), Galerie Iris Clert, Paris" data-line="an empty, white-painted gallery. thousands lined up to see nothing."><img src="img/history/void.png" width="800" height="600" loading="lazy" alt=""><span>the_void.bmp</span></button></li>
-        <li><button type="button" data-file="zones" data-name="zones.bmp" data-year="1959–62" data-who="Yves Klein" data-work="Zones of Immaterial Pictorial Sensibility" data-line="he sold empty space for gold, threw half the gold in the Seine, and the buyer burned the receipt." data-extra="burn"><img src="img/history/zones.png" width="800" height="600" loading="lazy" alt=""><span>zones.bmp</span></button></li>
-        <li><button type="button" data-file="currency" data-name="the_currency.bmp" data-year="2022" data-who="Damien Hirst" data-work="The Currency" data-line="10,000 dot paintings. buyers chose the NFT or the paper. 4,851 paper originals were burned."><img src="img/history/currency.png" width="800" height="600" loading="lazy" alt=""><span>the_currency.bmp</span></button></li>
-        <li><button type="button" data-file="banana" data-name="banana.bmp" data-year="2024" data-who="Maurizio Cattelan" data-work="Comedian" data-line="a banana, duct tape. sold for $6.2M at Sotheby's. the buyer ate it."><img src="img/history/banana.png" width="800" height="600" loading="lazy" alt=""><span>banana.bmp</span></button></li>
-      </ul>
-      <div class="status-bar">
-        <p class="status-bar-field">8 object(s)</p>
-        <p class="status-bar-field">0 bytes (it was never about the bytes)</p>
-      </div>
-    </div>
+  <section class="sec history" id="history" aria-labelledby="l-history">
+    <p class="label rise" id="l-history">the history of nothing</p>
+    <h2 class="h rise">it's been done before.</h2>
+    <ul class="cards" data-history>
+      <li class="rise"><button type="button" data-year="1911" data-who="Leonardo" data-work="Mona Lisa" data-note="(stolen from the Louvre)" data-line="when the museum reopened, crowds lined up to stare at the empty wall where it hung; kafka was one of them. the theft made it the most famous painting on earth."><span class="frame"><img src="img/history/mona.png" width="800" height="600" loading="lazy" alt="the empty wall at the louvre, 1911"></span><span class="card-year">1911</span><span class="card-what">the mona lisa goes missing</span></button></li>
+      <li class="rise"><button type="button" data-year="1918" data-who="Kazimir Malevich" data-work="Suprematist Composition: White on White" data-line="a white square on a white canvas. it hangs at MoMA."><span class="frame"><img src="img/history/white-on-white.png" width="800" height="600" loading="lazy" alt="a white square on a white canvas"></span><span class="card-year">1918</span><span class="card-what">white on white</span></button></li>
+      <li class="rise"><button type="button" data-year="1952" data-who="John Cage" data-work="4′33″" data-line="a pianist sits down and plays nothing for 4 minutes 33 seconds. the music is whatever the room makes."><span class="frame"><img src="img/history/cage.png" width="800" height="600" loading="lazy" alt="a pianist sitting at a piano, playing nothing"></span><span class="card-year">1952</span><span class="card-what">4′33″ of nothing</span></button></li>
+      <li class="rise"><button type="button" data-year="1953" data-who="Robert Rauschenberg" data-work="Erased de Kooning Drawing" data-line="he asked de kooning for a drawing, then spent weeks erasing it. SFMOMA owns what's left."><span class="frame"><img src="img/history/erased.png" width="800" height="600" loading="lazy" alt="a man erasing a drawing"></span><span class="card-year">1953</span><span class="card-what">an erased drawing</span></button></li>
+      <li class="rise"><button type="button" data-year="1958" data-who="Yves Klein" data-work="The Void (Le Vide), Galerie Iris Clert, Paris" data-line="an empty, white-painted gallery. thousands lined up to see nothing."><span class="frame"><img src="img/history/void.png" width="800" height="600" loading="lazy" alt="an empty white room with a line out the door"></span><span class="card-year">1958</span><span class="card-what">the void</span></button></li>
+      <li class="rise"><button type="button" data-year="1959–62" data-who="Yves Klein" data-work="Zones of Immaterial Pictorial Sensibility" data-line="he sold empty space for gold, threw half the gold in the Seine, and the buyer burned the receipt."><span class="frame"><img src="img/history/zones.png" width="800" height="600" loading="lazy" alt="gold thrown in a river, a receipt on fire"></span><span class="card-year">1959–62</span><span class="card-what">empty space, sold for gold</span></button></li>
+      <li class="rise"><button type="button" data-year="2022" data-who="Damien Hirst" data-work="The Currency" data-line="10,000 dot paintings. buyers chose the NFT or the paper. 4,851 paper originals were burned."><span class="frame"><img src="img/history/currency.png" width="800" height="600" loading="lazy" alt="a grid of coloured dots, some on fire"></span><span class="card-year">2022</span><span class="card-what">4,851 burned</span></button></li>
+      <li class="rise"><button type="button" data-year="2024" data-who="Maurizio Cattelan" data-work="Comedian" data-line="a banana, duct tape. sold for $6.2M at Sotheby's. the buyer ate it."><span class="frame"><img src="img/history/banana.png" width="800" height="600" loading="lazy" alt="a banana duct-taped to a wall"></span><span class="card-year">2024</span><span class="card-what">a banana, $6.2M</span></button></li>
+    </ul>
   </section>
 
-  <!-- 5. ur turn -->
-  <section class="scene scene-turn" id="ur-turn" aria-label="ur turn">
-    <p class="scrawl note note--r">ur turn. the bucket is already selected.</p>
-    <div class="slot slot-turn" data-slot="turn">
-      <div class="window paint paint--edit" id="paint" data-win="untitled - Paint">
-        <div class="title-bar">
-          <div class="title-bar-text"><img src="img/icons/paint.png" alt="" class="tb-ico"><span data-paint-title>untitled - Paint</span></div>
-          <div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close" data-paint-close></button></div>
-        </div>
-        <div class="menubar" data-menubar>
-          <button type="button" data-menu="file"><u>F</u>ile</button>
-          <button type="button" data-menu="edit"><u>E</u>dit</button>
-          <button type="button" data-menu="image"><u>I</u>mage</button>
-          <button type="button" data-menu="help"><u>H</u>elp</button>
-          <span class="menubar-tools">
-            <button type="button" class="btn95" data-undo disabled>undo</button>
-            <button type="button" class="btn95" data-redo disabled>redo</button>
-            <button type="button" class="btn95 btn95--save" data-save>save</button>
-          </span>
-        </div>
-        <div class="paint-body">
-          <div class="toolbox" data-toolbox role="toolbar" aria-label="tools"></div>
-          <div class="paint-scroll">
-            <div class="paint-stage">
-              <canvas width="512" height="512" data-paper aria-label="ur canvas. 512 by 512."></canvas>
-              <input type="text" class="text-stamp" data-text-stamp maxlength="40" aria-label="text to stamp" hidden>
-            </div>
-          </div>
-        </div>
-        <div class="palette" data-palette role="group" aria-label="colors"></div>
-        <div class="status-bar">
-          <p class="status-bar-field status-caption" data-note>the bucket is selected. it's the name.</p>
-          <p class="status-bar-field status-xy" data-xy></p>
-        </div>
-      </div>
-    </div>
+  <!-- 5. the comic -->
+  <section class="sec comic" aria-labelledby="l-comic">
+    <p class="label rise" id="l-comic">the comic</p>
+    <h2 class="h rise">every coin rn.</h2>
+    <button type="button" class="comic-pic rise" data-comic aria-label="every coin rn, a 4 panel comic. open it big.">
+      <img src="img/comic/every-coin.png" width="1600" height="1600" loading="lazy" alt="panel 1: a guy holds a sign, this is a dog coin. the crowd says ok. panel 2: this is an ai agent coin with staking and a roadmap. the crowd is asleep. panel 3: the guy sweats holding 40 signs: perfect image, perfect ticker, low fees, utility. the crowd says boo. panel 4: a blank canvas on an easel with a paint bucket. the crowd: it's a dog. no it's my rent. it's the moon. it's whatever i believe it is.">
+    </button>
   </section>
 
-  <!-- 6. the wall -->
-  <section class="scene scene-wall" id="wall" aria-label="the wall">
-    <p class="scrawl note note--l">everyone's version. none of them wrong.</p>
-    <div class="window mypics" data-win="My Pictures">
-      <div class="title-bar">
-        <div class="title-bar-text"><img src="img/icons/my-pictures.png" alt="" class="tb-ico">My Pictures</div>
-        <div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button></div>
-      </div>
-      <div class="menubar" aria-hidden="true"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
-      <div class="addressbar"><span>Address</span><span class="addr-field"><img src="img/icons/my-pictures.png" alt="">C:\My Pictures\the_fridge\</span></div>
-      <div class="fridge-wrap">
-        <div class="fridge-head">
-          <h2 class="fridge-count"><span data-count>0</span> <span data-count-noun>versions</span> of $FILL</h2>
-          <p class="fridge-sub" data-wall-sub>every version counts. there is no official version.</p>
-          <p class="fridge-mock" data-mock-note hidden>mock mode. these are sample fills, not real ones.</p>
-        </div>
-        <div class="fridge" data-fridge></div>
-        <div class="fridge-more">
-          <span data-sentinel></span>
-          <button type="button" class="btn95" data-more hidden>load more</button>
-        </div>
-      </div>
-      <div class="status-bar">
-        <p class="status-bar-field" data-wall-status>0 object(s)</p>
-        <p class="status-bar-field">approved by a curator. pending ones only show for u.</p>
-      </div>
-    </div>
+  <!-- 6. nfts -->
+  <section class="sec nfts" id="nfts" aria-labelledby="l-nfts">
+    <p class="label rise" id="l-nfts">nfts</p>
+    <h2 class="h rise">get urs as an NFT.</h2>
+    <svg width="0" height="0" class="defs" aria-hidden="true">
+      <symbol id="mini-easel" viewBox="280 215 440 690">
+        <line x1="500" y1="230" x2="330" y2="860" stroke="#784818" stroke-width="34"/>
+        <line x1="500" y1="230" x2="670" y2="860" stroke="#784818" stroke-width="34"/>
+        <line x1="500" y1="230" x2="500" y2="880" stroke="#b07030" stroke-width="30"/>
+        <line x1="500" y1="230" x2="330" y2="860" stroke="#b07030" stroke-width="22"/>
+        <line x1="500" y1="230" x2="670" y2="860" stroke="#b07030" stroke-width="22"/>
+        <rect x="304" y="644" width="392" height="24" fill="#b07030" stroke="#000" stroke-width="8"/>
+        <rect x="316" y="256" width="368" height="378" fill="#fff" stroke="#000" stroke-width="12"/>
+      </symbol>
+    </svg>
+    <ol class="steps">
+      <li class="rise">
+        <svg class="step-art" viewBox="280 215 440 690" aria-hidden="true"><use href="#mini-easel" x="280" y="215" width="440" height="690"/><circle cx="500" cy="445" r="110" fill="#ffff00" stroke="#000" stroke-width="12"/><text x="500" y="488" text-anchor="middle" font-family="Comic Sans MS, Comic Neue, cursive" font-weight="700" font-size="130">$</text></svg>
+        <p class="step-n">1</p>
+        <p class="step-t">hold 1,000,000 $FILL</p>
+      </li>
+      <li class="rise">
+        <svg class="step-art" viewBox="280 215 440 690" aria-hidden="true"><use href="#mini-easel" x="280" y="215" width="440" height="690"/><path d="M372 520 C 420 330, 520 600, 560 400 S 640 330, 630 520" fill="none" stroke="#ff0000" stroke-width="26" stroke-linecap="round"/><path d="M400 330 L 470 400" stroke="#0000ff" stroke-width="26" stroke-linecap="round"/></svg>
+        <p class="step-n">2</p>
+        <p class="step-t"><a href="#easel" data-open-easel>draw it on the easel</a></p>
+      </li>
+      <li class="rise">
+        <svg class="step-art" viewBox="280 215 440 690" aria-hidden="true"><use href="#mini-easel" x="280" y="215" width="440" height="690"/><path d="M372 520 C 420 330, 520 600, 560 400 S 640 330, 630 520" fill="none" stroke="#ff0000" stroke-width="26" stroke-linecap="round"/><path d="M400 330 L 470 400" stroke="#0000ff" stroke-width="26" stroke-linecap="round"/><path d="M540 560 l34 34 l72 -96" fill="none" stroke="#008000" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="step-n">3</p>
+        <p class="step-t">approved = minted to ur wallet</p>
+      </li>
+    </ol>
+    <p class="nft-note rise">one per wallet. fees pay for the minting. trade it, keep it, it's urs.</p>
+    <p class="nft-live" data-mint-live hidden></p>
   </section>
 
-  <!-- 7. recycle bin -->
-  <section class="scene scene-bin" id="bin" aria-label="recycle bin">
-    <p class="scrawl note note--r">meanwhile, other coins.</p>
-    <div class="window bin" data-win="Recycle Bin">
-      <div class="title-bar">
-        <div class="title-bar-text"><img src="img/icons/recycle-full.png" alt="" class="tb-ico" data-bin-icon>Recycle Bin</div>
-        <div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button></div>
-      </div>
-      <div class="menubar" aria-hidden="true"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
-      <div class="bin-toolbar"><button type="button" class="btn95" data-empty-bin>empty recycle bin</button></div>
-      <div class="bin-list">
-        <table>
-          <thead><tr><th>Name</th><th class="c-loc">Original Location</th><th class="c-date">Date Deleted</th><th class="c-type">Type</th><th class="c-size">Size</th></tr></thead>
-          <tbody data-bin-rows>
-            <tr><td><img src="img/icons/file-bmp.png" alt="">perfect_image.png</td><td class="c-loc">C:\every_coin\</td><td class="c-date" data-today></td><td class="c-type">PNG Image</td><td class="c-size">4.2MB</td></tr>
-            <tr><td><img src="img/icons/file-txt.png" alt="">perfect_ticker.txt</td><td class="c-loc">C:\every_coin\</td><td class="c-date" data-today></td><td class="c-type">Text Document</td><td class="c-size">4 bytes</td></tr>
-            <tr><td><img src="img/icons/file-xls.png" alt="">perfect_fees.xls</td><td class="c-loc">C:\every_coin\</td><td class="c-date" data-today></td><td class="c-type">Spreadsheet</td><td class="c-size">0.01%</td></tr>
-            <tr><td><img src="img/icons/file-exe.png" alt="">launchpad_v7.exe</td><td class="c-loc">C:\every_coin\</td><td class="c-date" data-today></td><td class="c-type">Application</td><td class="c-size">7 launchpads</td></tr>
-            <tr><td><img src="img/icons/file-doc.png" alt="">roadmap_final_FINAL.doc</td><td class="c-loc">C:\every_coin\</td><td class="c-date" data-today></td><td class="c-type">Document</td><td class="c-size">Q3 (soon)</td></tr>
-            <tr><td><img src="img/icons/file-dll.png" alt="">utility.dll</td><td class="c-loc">C:\every_coin\</td><td class="c-date" data-today></td><td class="c-type">Library</td><td class="c-size">0 KB</td></tr>
-            <tr><td><img src="img/icons/file-exe.png" alt="">ai_agent_with_staking.exe</td><td class="c-loc">C:\every_coin\</td><td class="c-date" data-today></td><td class="c-type">Application</td><td class="c-size">asleep</td></tr>
-            <tr><td><img src="img/icons/file-doc.png" alt="">whitepaper_v12.doc</td><td class="c-loc">C:\every_coin\</td><td class="c-date" data-today></td><td class="c-type">Document</td><td class="c-size">80 pages</td></tr>
-            <tr><td><img src="img/icons/file-txt.png" alt="">lore_bible_vol3.txt</td><td class="c-loc">C:\every_coin\</td><td class="c-date" data-today></td><td class="c-type">Text Document</td><td class="c-size">too much</td></tr>
-            <tr><td><img src="img/icons/file-xls.png" alt="">partnerships_(soon).xls</td><td class="c-loc">C:\every_coin\</td><td class="c-date" data-today></td><td class="c-type">Spreadsheet</td><td class="c-size">0 rows</td></tr>
-          </tbody>
-        </table>
-        <p class="bin-done scrawl" data-bin-done hidden>there. now it's just belief.</p>
-      </div>
-      <div class="status-bar">
-        <p class="status-bar-field" data-bin-status>10 object(s)</p>
-        <p class="status-bar-field">everyone's perfect coin, deleted</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- the end -->
-  <section class="scene scene-end" aria-label="fill it">
-    <p class="scrawl end-line">fill it.</p>
-    <button type="button" class="btn95 btn95--big" data-turn>ur turn</button>
-    <p class="disclaimer">$FILL is a memecoin. it has no intrinsic value and no expectation of financial return. it's whatever you believe it is.</p>
+  <!-- 7. the wall -->
+  <section class="sec wall" id="wall" aria-labelledby="l-wall">
+    <p class="label rise" id="l-wall">the wall</p>
+    <h2 class="h rise">everyone's version. none of them wrong.</h2>
+    <p class="wall-count rise"><span data-count>0</span> <span data-count-noun>versions</span> of $FILL</p>
+    <p class="wall-sub" data-wall-sub>every version counts. there is no official version.</p>
+    <p class="wall-mock" data-mock-note hidden>mock mode. these are sample fills, not real ones.</p>
+    <ul class="grid" data-grid></ul>
+    <div class="wall-more"><span data-sentinel></span><button type="button" class="link" data-more hidden>more</button></div>
   </section>
 
 </main>
 
-<!-- 8. taskbar -->
-<div class="taskbar" data-taskbar>
-  <button type="button" class="start" data-start aria-haspopup="menu" aria-expanded="false"><img src="img/icons/start-logo.png" alt="">fill</button>
-  <nav class="tasks" aria-label="windows" data-tasks></nav>
-  <div class="tray"><span class="tray-ca" data-tray-ca>$FILL</span><time data-clock>12:00 PM</time></div>
-  <div class="start-menu window" data-start-menu role="menu" hidden>
-    <div class="start-band" aria-hidden="true"><b>$FILL</b>95</div>
-    <ul>
-      <li><button type="button" role="menuitem" data-turn><img src="img/icons/bucket.png" alt="">fill it</button></li>
-      <li><a role="menuitem" href="#wall"><img src="img/icons/my-pictures.png" alt="">the wall</a></li>
-      <li><a role="menuitem" href="#manifesto"><img src="img/icons/notepad.png" alt="">manifesto.txt</a></li>
-      <li><a role="menuitem" href="#" data-pump-item><img src="img/icons/file-exe.png" alt="">buy $FILL</a></li>
-      <li><a role="menuitem" href="#" data-x-item><span class="x-ico" aria-hidden="true">X</span>x</a></li>
-      <li><button type="button" role="menuitem" data-about><img src="img/icons/start-logo.png" alt="">about $FILL</button></li>
-      <li class="sep" role="separator"></li>
-      <li><button type="button" role="menuitem" data-shutdown><img src="img/icons/recycle-empty.png" alt="">shut down...</button></li>
-    </ul>
-  </div>
-</div>
+<footer class="foot">
+  <p class="foot-links">
+    <button type="button" class="link" data-ca>$FILL · <span data-ca-text>soon</span></button>
+    <a href="#" data-pump hidden>buy</a>
+    <a href="#" data-x hidden>x</a>
+    <a href="#easel">fill it</a>
+  </p>
+  <p class="disclaimer">$FILL is a memecoin. it has no intrinsic value and no expectation of financial return. it's whatever you believe it is.</p>
+  <p class="foot-name">fill.fun</p>
+</footer>
 
 </body>
 </html>

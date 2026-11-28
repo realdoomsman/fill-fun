@@ -1,10 +1,12 @@
-/* the curator page: plain, readable, a little win95. the variables are the ones admin.html's inline styles use. */
+/* the curator page: plain and readable. the variables are the ones admin.html's inline styles use. */
+@font-face { font-family: "Comic Neue"; font-weight: 400; font-display: swap; src: url(fonts/ComicNeue-Regular.woff2) format("woff2"); }
+@font-face { font-family: "Comic Neue"; font-weight: 700; font-display: swap; src: url(fonts/ComicNeue-Bold.woff2) format("woff2"); }
 :root {
-  --wall: #c0c0c0;
-  --ink: #000;
-  --ink-2: #404040;
-  --mute: #808080;
-  --hair: #808080;
+  --wall: #fff;
+  --ink: #111;
+  --ink-2: #444;
+  --mute: #888;
+  --hair: #ddd;
   --red: #c00000;
   --serif: "Comic Sans MS", "Comic Sans", "Comic Neue", cursive;
   --sans: Arial, sans-serif;
@@ -12,13 +14,14 @@
   --pad: clamp(16px, 4vw, 48px);
 }
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; background: #008080; color: var(--ink); font: 13px/1.45 var(--sans); }
-.adm { background: var(--wall); min-height: 100vh; }
+body { margin: 0; background: #fff; color: var(--ink); font: 13px/1.45 var(--sans); }
+.adm { min-height: 100vh; }
 p { margin: 0; }
 h1 { margin: 0; font-weight: 700; }
 button { font: inherit; color: inherit; }
 [hidden] { display: none !important; }
-.btn-quiet { background: #c0c0c0; border: 0; padding: 4px 12px; cursor: pointer; box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf; }
-.btn-quiet:active { box-shadow: inset 1px 1px #0a0a0a, inset -1px -1px #fff; }
-.btn-quiet:disabled { color: var(--mute); cursor: default; }
-:focus-visible { outline: 1px dotted #000; outline-offset: 2px; }
+.adm-mint { margin-bottom: 18px; padding: 8px 12px; border: 2px solid var(--ink); font: 700 15px var(--serif); }
+.btn-quiet { background: #fff; border: 2px solid var(--ink); padding: 3px 12px; cursor: pointer; }
+.btn-quiet:hover { background: var(--ink); color: #fff; }
+.btn-quiet:disabled { color: var(--mute); border-color: var(--mute); cursor: default; }
+:focus-visible { outline: 2px solid #b07030; outline-offset: 2px; }

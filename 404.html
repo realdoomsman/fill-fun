@@ -3,42 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>fill.fun - Error</title>
+<title>nothing here - fill.fun</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#008080">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/img/favicon.png" sizes="32x32" type="image/png">
-<link rel="stylesheet" href="/vendor/98/98.css">
 <link rel="stylesheet" href="/fill.css">
 <style>
-  .lost { min-height: calc(100vh - var(--bar)); display: grid; place-items: center; padding: 20px 10px; }
-  .lost .window { width: min(100%, 420px); box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf, inset -2px -2px grey, inset 2px 2px #fff, 8px 8px 0 rgba(0, 0, 0, .35); }
-  .lost .dlg-text p { font-size: 11px; }
-  .lost .dlg-text p + p { margin-top: 6px; }
-  .lost-path { font-weight: 700; word-break: break-all; }
+  .lost { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 40px var(--pad); text-align: center; }
+  .lost .easel { width: min(70vw, 300px, calc((100svh - 220px) * .638)); min-width: 180px; }
+  .lost-line { font-size: clamp(24px, 3.4vw, 40px); line-height: 1.2; }
 </style>
 </head>
 <body>
 <main class="lost">
-  <div class="window" role="alertdialog" aria-labelledby="lost-title" aria-describedby="lost-msg">
-    <div class="title-bar">
-      <div class="title-bar-text" id="lost-title"><img src="/img/icons/folder.png" alt="" class="tb-ico">fill.fun</div>
-      <div class="title-bar-controls"><button type="button" aria-label="Close" onclick="location.href='/'"></button></div>
-    </div>
-    <div class="window-body dlg-body">
-      <div class="dlg-msg">
-        <span class="sys-ico sys-ico--error" aria-hidden="true"></span>
-        <div class="dlg-text" id="lost-msg">
-          <p class="lost-path" data-path></p>
-          <p>fill.fun cannot find the page. it was never there. kind of the point.</p>
-        </div>
-      </div>
-      <div class="dlg-btns"><a class="btn95 is-default" href="/">OK</a></div>
-    </div>
+  <div class="easel">
+    <svg class="easel-art" viewBox="280 215 440 690" role="img" aria-label="a blank canvas on an easel">
+      <defs><filter id="floor" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+      <ellipse cx="500" cy="884" rx="200" ry="14" fill="#000" opacity=".12" filter="url(#floor)"/>
+      <line x1="500" y1="230" x2="330" y2="860" stroke="#784818" stroke-width="34"/>
+      <line x1="500" y1="230" x2="670" y2="860" stroke="#784818" stroke-width="34"/>
+      <line x1="500" y1="230" x2="500" y2="880" stroke="#b07030" stroke-width="30"/>
+      <line x1="500" y1="230" x2="330" y2="860" stroke="#b07030" stroke-width="22"/>
+      <line x1="500" y1="230" x2="670" y2="860" stroke="#b07030" stroke-width="22"/>
+      <rect x="304" y="644" width="392" height="24" fill="#b07030" stroke="#000" stroke-width="8"/>
+      <rect x="316" y="256" width="368" height="378" fill="#fff" stroke="#000" stroke-width="12"/>
+    </svg>
   </div>
+  <p class="lost-line">nothing here. which is kind of the point.</p>
+  <p><a href="/">back to the easel</a></p>
 </main>
-<div class="taskbar">
-  <a class="start btn95" href="/" style="min-width:0"><img src="/img/icons/start-logo.png" alt="">fill</a>
-</div>
-<script>document.querySelector("[data-path]").textContent = "C:\\fill.fun" + location.pathname.replace(/\//g, "\\");</script>
 </body>
 </html>
