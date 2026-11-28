@@ -5,6 +5,6 @@
   var override = local ? new URLSearchParams(location.search).get("api") : null;
   window.API_BASE = override ? override.replace(/\/+$/, "") : local ? "http://localhost:8790" : "https://api.fill.fun";
   window.CA = ""; // token mint address. "" = not launched yet, the site shows "soon"
-  window.X_URL = ""; // e.g. "https://x.com/fillfun". "" = hidden
+  window.X_URL = "https://x.com/JustFillFun"; // "" = hidden
   window.PUMP_URL = ""; // pump.fun page. "" = hidden
 })();
