@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nothing here — fill</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#efede8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .lost { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 80px var(--pad); }
+  .lost-hang { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; width: 100%; }
+  .lost .frame { position: relative; width: clamp(200px, 30vw, 340px); --fw: clamp(14px, 2.4vw, 26px); --lip: 3px; cursor: default; }
+  .lost .label { grid-column: 3; margin-left: clamp(28px, 4vw, 64px); }
+  .lost .frame { grid-column: 2; }
+  @media (max-width: 860px) {
+    .lost-hang { grid-template-columns: 1fr; justify-items: center; }
+    .lost .frame, .lost .label { grid-column: 1; }
+    .lost .label { margin: 48px 0 0; width: clamp(200px, 30vw, 340px); }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="wordmark" href="/" aria-label="fill, back to the museum">fill</a>
+</header>
+<main class="lost">
+  <div class="lost-hang">
+    <div class="frame frame--gilt frame--empty" role="img" aria-label="an empty gilt frame">
+      <span class="frame-lip"><span class="frame-mat"><span class="frame-empty"></span></span></span>
+    </div>
+    <div class="label">
+      <p class="label-artist">404</p>
+      <p class="label-title"><i>Untitled (missing page)</i></p>
+      <p class="label-line">nothing here. which is kind of the point.</p>
+      <p class="label-do"><a href="/">back to the museum</a></p>
+    </div>
+  </div>
+</main>
+</body>
+</html>

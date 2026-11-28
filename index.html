@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>fill — it's whatever you believe it is.</title>
+<meta name="description" content="$FILL is blank on purpose. no image. no lore. no story we tell you. it's whatever you believe it is. fill it.">
+<link rel="canonical" href="https://fill.fun/">
+<meta name="theme-color" content="#efede8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="fill">
+<meta property="og:url" content="https://fill.fun/">
+<meta property="og:title" content="fill — it's whatever you believe it is.">
+<meta property="og:description" content="$FILL is blank on purpose. fill it.">
+<meta property="og:image" content="https://fill.fun/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="a blank white canvas hung on a gallery wall, next to the word fill">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="fill — it's whatever you believe it is.">
+<meta name="twitter:description" content="$FILL is blank on purpose. fill it.">
+<meta name="twitter:image" content="https://fill.fun/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/EBGaramond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/EBGaramond-Italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script src="easel.js" defer></script>
+<script src="wall.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#wall">skip to the wall</a>
+
+<header class="top" id="top">
+  <a class="wordmark" href="#entrance" aria-label="fill, back to the entrance">fill</a>
+  <nav class="top-nav" aria-label="rooms">
+    <a href="#collection">collection</a>
+    <a href="#room-2026">2026</a>
+    <a href="#wall">the wall</a>
+  </nav>
+  <button class="ticker" type="button" data-ca>$FILL <span class="dot-sep">·</span> <span data-ca-text>soon</span></button>
+</header>
+
+<main>
+
+  <!-- 1. entrance -->
+  <section class="entrance" id="entrance" aria-label="entrance">
+    <div class="entrance-hang">
+      <figure class="work work--fill">
+        <button class="canvas canvas--entrance" type="button" data-open-easel aria-label="fill the canvas. opens the easel."></button>
+        <p class="hint" aria-hidden="true">click to fill</p>
+      </figure>
+      <div class="label label--entrance">
+        <p class="label-artist">fill</p>
+        <p class="label-title"><i>Untitled ($FILL)</i>, 2026</p>
+        <p class="label-meta">belief on solana<br>dimensions variable<br>collection of whoever holds it</p>
+      </div>
+    </div>
+    <a class="continue" href="#walltext">the exhibition continues below</a>
+  </section>
+
+  <!-- 2. wall text -->
+  <section class="walltext" id="walltext" aria-label="wall text">
+    <p class="kicker">introduction</p>
+    <div class="vinyl" data-vinyl>
+      <p><span>memecoins stopped being memecoins.</span>
+         <span>everyone’s chasing the perfect image, the perfect ticker, the perfect fees, the perfect launchpad.</span>
+         <span>but everybody’s perfect coin is different.</span></p>
+      <p><span>a banana taped to a wall sold for $6.2M.</span>
+         <span>an empty room drew a crowd.</span>
+         <span>4 minutes of silence became music.</span>
+         <span>art was never about the thing. it’s about who believes in it.</span></p>
+      <p><span>$FILL is blank on purpose.</span>
+         <span>no image. no lore. no story we tell you.</span>
+         <span>it’s whatever you believe it is.</span></p>
+      <p><span>fill it.</span></p>
+    </div>
+  </section>
+
+  <!-- 3. the collection -->
+  <section class="collection" id="collection" aria-labelledby="collection-title">
+    <header class="title-wall">
+      <p class="kicker">the collection</p>
+      <h2 id="collection-title"><i>a short history of nothing</i></h2>
+      <p class="title-wall-sub">seven works, 1918–2024. touching is allowed.</p>
+    </header>
+
+    <article class="room room--malevich" aria-labelledby="r1">
+      <div class="piece">
+        <button class="malevich" type="button" aria-pressed="false" aria-label="look closer at the white square">
+          <span class="malevich-sq"></span>
+        </button>
+      </div>
+      <div class="label">
+        <p class="label-no">room 1</p>
+        <p class="label-artist" id="r1">Kazimir Malevich</p>
+        <p class="label-title"><i>Suprematist Composition: White on White</i>, 1918</p>
+        <p class="label-line">a white square on a white canvas. it hangs at MoMA.</p>
+        <p class="label-do"><span class="only-hover">hover</span><span class="only-touch">tap</span> to look closer</p>
+      </div>
+    </article>
+
+    <article class="room room--cage" aria-labelledby="r2">
+      <div class="piece">
+        <div class="score" data-cage>
+          <p class="score-title">4′33″</p>
+          <ol class="score-mvts">
+            <li data-mvt="0"><span class="mvt-no">I</span><span class="mvt-tacet">tacet</span><span class="mvt-dur">0:33</span></li>
+            <li data-mvt="1"><span class="mvt-no">II</span><span class="mvt-tacet">tacet</span><span class="mvt-dur">2:40</span></li>
+            <li data-mvt="2"><span class="mvt-no">III</span><span class="mvt-tacet">tacet</span><span class="mvt-dur">1:20</span></li>
+          </ol>
+          <div class="score-bar" aria-hidden="true"><span class="score-seg"></span><span class="score-seg"></span><span class="score-seg"></span><span class="score-head"></span></div>
+          <div class="score-foot">
+            <button class="btn-quiet" type="button" data-cage-btn>perform</button>
+            <p class="score-time" data-cage-time aria-live="off">0:00 / 4:33</p>
+          </div>
+          <p class="score-status" data-cage-status role="status"></p>
+        </div>
+      </div>
+      <div class="label">
+        <p class="label-no">room 2</p>
+        <p class="label-artist" id="r2">John Cage</p>
+        <p class="label-title"><i>4′33″</i>, 1952</p>
+        <p class="label-line">a pianist sits down and plays nothing for 4 minutes 33 seconds. the music is whatever the room makes.</p>
+        <p class="label-do">press perform, then listen</p>
+      </div>
+    </article>
+
+    <article class="room room--rauschenberg" aria-labelledby="r3">
+      <div class="piece">
+        <div class="frame-gilt-thin">
+          <div class="mat">
+            <canvas class="erase" width="360" height="440" data-erase aria-label="a drawing you can erase by dragging across it" role="img"></canvas>
+          </div>
+        </div>
+        <p class="piece-status" data-erase-status role="status">erased 0%</p>
+      </div>
+      <div class="label">
+        <p class="label-no">room 3</p>
+        <p class="label-artist" id="r3">Robert Rauschenberg</p>
+        <p class="label-title"><i>Erased de Kooning Drawing</i>, 1953</p>
+        <p class="label-line">he asked de kooning for a drawing, then spent weeks erasing it. SFMOMA owns what’s left.</p>
+        <p class="label-do">drag to erase</p>
+      </div>
+    </article>
+
+    <article class="room room--void" aria-labelledby="r4">
+      <div class="piece">
+        <svg class="void" viewBox="0 0 740 470" role="img" aria-labelledby="void-desc" data-void>
+          <title id="void-desc">an empty white room drawn in lines, with a queue of tiny people out the door</title>
+          <g class="void-room" fill="none" stroke="currentColor" stroke-width="1.1">
+            <path d="M40 30 H440 V390 H40 Z"/>
+            <path d="M160 120 H320 V270 H160 Z"/>
+            <path d="M40 30 L160 120 M440 30 L320 120 M40 390 L160 270 M440 390 L320 270"/>
+            <path d="M395 345 V190 L430 192 V380"/>
+          </g>
+          <g class="void-queue" data-queue></g>
+        </svg>
+        <div class="void-foot">
+          <button class="btn-quiet" type="button" data-void-join>join the queue</button>
+          <p class="piece-status" data-void-status role="status"></p>
+        </div>
+      </div>
+      <div class="label">
+        <p class="label-no">room 4</p>
+        <p class="label-artist" id="r4">Yves Klein</p>
+        <p class="label-title"><i>The Void</i> (<i>Le Vide</i>), 1958</p>
+        <p class="label-meta">Galerie Iris Clert, Paris</p>
+        <p class="label-line">an empty, white-painted gallery. thousands lined up to see nothing.</p>
+      </div>
+    </article>
+
+    <article class="room room--zones" aria-labelledby="r5">
+      <div class="piece">
+        <div class="zones" data-zones>
+          <canvas class="zones-receipt" width="300" height="380" role="img" aria-label="a receipt for a zone of immaterial pictorial sensibility"></canvas>
+          <canvas class="zones-gold" aria-hidden="true"></canvas>
+        </div>
+        <div class="zones-foot">
+          <button class="btn-quiet" type="button" data-zones-btn>burn the receipt</button>
+          <p class="piece-status" data-zones-status role="status"></p>
+        </div>
+      </div>
+      <div class="label">
+        <p class="label-no">room 5</p>
+        <p class="label-artist" id="r5">Yves Klein</p>
+        <p class="label-title"><i>Zones of Immaterial Pictorial Sensibility</i>, 1959–62</p>
+        <p class="label-line">he sold empty space for gold, threw half the gold in the Seine, and the buyer burned the receipt.</p>
+      </div>
+    </article>
+
+    <article class="room room--hirst" aria-labelledby="r6">
+      <div class="piece">
+        <canvas class="currency" data-currency role="img" aria-label="10,000 small dot paintings. click or drag to burn them."></canvas>
+        <div class="currency-foot">
+          <p class="currency-count"><span data-currency-count>0</span> <span class="of">/ 4,851 burned</span></p>
+          <button class="btn-quiet" type="button" data-currency-all>burn the rest</button>
+        </div>
+        <p class="piece-status" data-currency-status role="status"></p>
+      </div>
+      <div class="label">
+        <p class="label-no">room 6</p>
+        <p class="label-artist" id="r6">Damien Hirst</p>
+        <p class="label-title"><i>The Currency</i>, 2022</p>
+        <p class="label-line">10,000 dot paintings. buyers chose the NFT or the paper. 4,851 paper originals were burned.</p>
+        <p class="label-do">click or drag to burn</p>
+      </div>
+    </article>
+
+    <article class="room room--cattelan" aria-labelledby="r7">
+      <div class="piece">
+        <button class="comedian" type="button" data-banana aria-label="eat the banana">
+          <svg viewBox="0 0 300 200" aria-hidden="true">
+            <defs>
+              <mask id="bites">
+                <rect x="0" y="0" width="300" height="200" fill="#fff"/>
+                <g data-bites fill="#000"></g>
+              </mask>
+            </defs>
+            <g class="banana" mask="url(#bites)">
+              <path class="banana-body" d="M48 92 C70 142 150 170 224 138 C248 128 264 108 269 89 C272 79 265 75 259 83 C242 100 222 110 194 113 C146 120 98 112 62 84 C56 79 44 82 48 92 Z"/>
+              <path class="banana-ridge" d="M58 96 C96 134 160 146 214 128"/>
+              <path class="banana-tip" d="M48 92 C44 84 46 80 52 80 C56 82 58 86 58 90 Z"/>
+              <path class="banana-stem" d="M262 86 L276 64 L284 68 L272 90 Z"/>
+              <circle class="banana-spot" cx="120" cy="128" r="2.2"/>
+              <circle class="banana-spot" cx="168" cy="133" r="1.6"/>
+              <circle class="banana-spot" cx="214" cy="124" r="2"/>
+            </g>
+            <path class="tape" d="M113 45 L119 40 L124 43 L131 37 L137 40 L144 33 L150 36 L156 30 L161 33 L167 27 L207 151 L201 156 L196 153 L190 159 L184 156 L178 162 L172 159 L166 165 L160 162 L153 169 Z"/>
+            <path class="tape-sheen" d="M157 40 L194 154 M123 50 L131 75"/>
+          </svg>
+        </button>
+        <p class="piece-status" data-banana-status role="status"></p>
+      </div>
+      <div class="label">
+        <p class="label-no">room 7</p>
+        <p class="label-artist" id="r7">Maurizio Cattelan</p>
+        <p class="label-title"><i>Comedian</i>, 2024</p>
+        <p class="label-meta">banana, duct tape</p>
+        <p class="label-line">sold for $6.2M at Sotheby’s. the buyer ate it.</p>
+        <p class="label-price"><span class="red-dot" aria-hidden="true"></span>sold · $6.2M</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- 4. 2026 -->
+  <section class="room-2026" id="room-2026" aria-labelledby="r8">
+    <p class="kicker">room 8 · 2026</p>
+    <h2 class="blank-on-purpose" id="r8">blank on purpose.</h2>
+    <div class="final-hang">
+      <figure class="work work--final">
+        <button class="canvas canvas--final" type="button" data-open-easel aria-label="fill this canvas. opens the easel."></button>
+      </figure>
+      <div class="label">
+        <p class="label-artist">fill</p>
+        <p class="label-title"><i>Untitled ($FILL)</i>, 2026</p>
+        <p class="label-meta">belief on solana<br>dimensions variable<br>collection of whoever holds it</p>
+        <p class="label-line">there is no official version. every holder fills it with their own, and every version counts.</p>
+        <p class="label-do">click the canvas to fill it</p>
+      </div>
+    </div>
+    <p class="my-fill" aria-live="polite">my $FILL is <span class="blank" data-cycle>a feeling</span></p>
+  </section>
+
+  <!-- 5. the wall -->
+  <section class="salon" id="wall" aria-labelledby="wall-title">
+    <header class="salon-head">
+      <p class="kicker">the wall</p>
+      <h2 id="wall-title"><span data-count>0</span> <span data-count-noun>versions</span> of $FILL</h2>
+      <p class="salon-sub" data-wall-sub>every version counts. there is no official version.</p>
+      <p class="salon-mock" data-mock-note hidden>mock wall: sample fills drawn in your browser, because the url has ?mock=1. none of these are real.</p>
+    </header>
+    <div class="salon-hang" data-hang aria-live="polite"></div>
+    <div class="salon-end">
+      <div class="salon-sentinel" data-sentinel aria-hidden="true"></div>
+      <button class="btn-quiet" type="button" data-more hidden>hang more</button>
+      <button class="btn-quiet" type="button" data-open-easel>add yours</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- 6. colophon -->
+<footer class="floor">
+  <div class="skirting" aria-hidden="true"></div>
+  <div class="colophon">
+    <div class="colophon-col">
+      <p class="colophon-head">$FILL</p>
+      <p class="ca-row"><span class="ca" data-ca-full>soon</span> <button class="btn-quiet btn-copy" type="button" data-ca hidden>copy</button></p>
+      <p class="colophon-links" data-links></p>
+    </div>
+    <div class="colophon-col">
+      <p class="colophon-head">disclaimer</p>
+      <p class="disclaimer">$FILL is a memecoin. it has no intrinsic value and no expectation of financial return. it’s whatever you believe it is.</p>
+    </div>
+    <div class="colophon-col colophon-col--end">
+      <p class="colophon-head">colophon</p>
+      <p>fill.fun<br>© whoever believes in it</p>
+    </div>
+  </div>
+</footer>
+
+<!-- the easel -->
+<dialog class="easel" id="easel" aria-labelledby="easel-title">
+  <form method="dialog" class="easel-shell" data-easel-form novalidate>
+    <header class="easel-head">
+      <p class="easel-title" id="easel-title">the easel <span class="easel-sub">512 × 512 · ms paint, more or less</span></p>
+      <button class="btn-quiet" type="button" data-easel-close>close <kbd>esc</kbd></button>
+    </header>
+
+    <div class="easel-body">
+      <div class="tools" role="toolbar" aria-label="tools" data-tools>
+        <button type="button" data-tool="fill" aria-pressed="true">fill <kbd>F</kbd></button>
+        <button type="button" data-tool="brush" aria-pressed="false">brush <kbd>B</kbd></button>
+        <button type="button" data-tool="pencil" aria-pressed="false">pencil <kbd>P</kbd></button>
+        <button type="button" data-tool="eraser" aria-pressed="false">eraser <kbd>E</kbd></button>
+        <button type="button" data-tool="line" aria-pressed="false">line <kbd>L</kbd></button>
+        <button type="button" data-tool="text" aria-pressed="false">text <kbd>T</kbd></button>
+        <div class="sizes" role="group" aria-label="size">
+          <button type="button" data-size="0" aria-pressed="false" aria-label="small"><span></span></button>
+          <button type="button" data-size="1" aria-pressed="true" aria-label="medium"><span></span></button>
+          <button type="button" data-size="2" aria-pressed="false" aria-label="large"><span></span></button>
+        </div>
+        <div class="history">
+          <button type="button" data-undo disabled>undo</button>
+          <button type="button" data-redo disabled>redo</button>
+          <button type="button" data-clear>clear</button>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="stretcher" data-stretcher>
+          <canvas class="paper" width="512" height="512" data-paper role="img" aria-label="your drawing, 512 by 512 pixels"></canvas>
+          <input class="text-stamp" type="text" maxlength="40" data-text-stamp hidden aria-label="text to stamp, press enter">
+        </div>
+        <p class="stage-note" data-stage-note>the bucket is selected. it’s the name.</p>
+      </div>
+
+      <div class="side">
+        <div class="palette" role="group" aria-label="colors" data-palette></div>
+
+        <div class="hang-fields" data-fields>
+          <label class="sentence">
+            <span>my $FILL is</span>
+            <input type="text" name="title" maxlength="60" required autocomplete="off" spellcheck="false" placeholder="____" data-title>
+          </label>
+          <label class="by">
+            <span>by</span>
+            <input type="text" name="by" maxlength="24" autocomplete="off" spellcheck="false" placeholder="@you" data-by>
+          </label>
+          <button class="hang-btn" type="submit" data-hang-btn>hang it</button>
+          <p class="easel-status" role="status" data-easel-status></p>
+        </div>
+
+        <div class="hung" data-hung hidden>
+          <p class="hung-head"><span class="red-dot" aria-hidden="true"></span>hung.</p>
+          <p class="hung-text">it’s on the wall, marked pending, until a curator walks past. that’s usually soon.</p>
+          <div class="hung-actions">
+            <button type="button" class="btn-line" data-keep>keep a copy</button>
+            <a class="btn-line" data-post target="_blank" rel="noopener">post it</a>
+            <button type="button" class="btn-line" data-see>see it on the wall</button>
+            <button type="button" class="btn-quiet" data-again>fill another</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="easel-confirm" data-confirm hidden>
+      <p>close the easel? your drawing stays here as a draft.</p>
+      <button type="button" class="btn-line" data-confirm-yes>close</button>
+      <button type="button" class="btn-quiet" data-confirm-no>keep drawing</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- lightbox -->
+<dialog class="lightbox" id="lightbox" aria-label="a version of $FILL">
+  <div class="lightbox-shell">
+    <div class="lightbox-art" data-lb-art></div>
+    <div class="label label--lightbox">
+      <p class="label-title" data-lb-title></p>
+      <p class="label-meta" data-lb-meta></p>
+      <p class="label-meta">medium: belief</p>
+      <p class="label-state" data-lb-state></p>
+    </div>
+    <div class="lightbox-nav">
+      <button type="button" class="btn-quiet" data-lb-prev>previous</button>
+      <button type="button" class="btn-quiet" data-lb-next>next</button>
+      <button type="button" class="btn-quiet" data-lb-close autofocus>close <kbd>esc</kbd></button>
+    </div>
+  </div>
+</dialog>
+
+</body>
+</html>

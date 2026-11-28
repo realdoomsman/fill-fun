@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>curator — fill</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+  body { background-image: none; }
+  .adm { max-width: 1280px; margin: 0 auto; padding: 28px var(--pad) 80px; }
+  .adm-head { display: flex; align-items: baseline; gap: 24px; flex-wrap: wrap; margin-bottom: 26px; }
+  .adm-head h1 { font-family: var(--serif); font-size: 30px; }
+  .adm-token { display: flex; gap: 10px; align-items: baseline; margin-left: auto; font-size: 12.5px; }
+  .adm-token input { font-family: var(--mono); font-size: 12px; width: 240px; border: 0; border-bottom: 1px solid var(--ink); background: transparent; padding: 4px 0; }
+  .adm-tabs { display: flex; gap: 2px; margin-bottom: 8px; }
+  .adm-tabs button { background: none; border: 0; padding: 8px 14px; font-size: 13px; letter-spacing: .04em; cursor: pointer; }
+  .adm-tabs button[aria-selected="true"] { background: var(--ink); color: var(--wall); }
+  .adm-msg { min-height: 1.6em; font-size: 12.5px; color: var(--ink-2); margin: 10px 0 18px; }
+  .adm-msg.is-err { color: var(--red); }
+  .adm-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+  .adm-item { background: #f8f7f3; padding: 12px; outline: 0; box-shadow: 0 0 0 1px var(--hair); }
+  .adm-item.is-cur { box-shadow: 0 0 0 2px var(--ink); }
+  .adm-item img { display: block; width: 100%; aspect-ratio: 1; background: #fff; image-rendering: pixelated; box-shadow: 0 0 0 1px var(--hair); }
+  .adm-title { font-family: var(--serif); font-size: 18px; line-height: 1.25; margin-top: 10px; word-break: break-word; }
+  .adm-title i { font-style: italic; }
+  .adm-meta { font-size: 11.5px; color: var(--ink-2); margin-top: 4px; font-family: var(--mono); word-break: break-all; }
+  .adm-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .adm-actions button { background: none; border: 1px solid var(--ink); padding: 5px 9px; font-size: 12px; cursor: pointer; }
+  .adm-actions button:hover { background: var(--ink); color: var(--wall); }
+  .adm-actions button[data-act="reject"] { border-color: var(--red); color: var(--red); }
+  .adm-actions button[data-act="reject"]:hover { background: var(--red); color: #fff; }
+  .adm-keys { font-size: 11.5px; color: var(--mute); }
+  .feat { color: var(--red); }
+</style>
+</head>
+<body>
+<main class="adm">
+  <header class="adm-head">
+    <h1>curator</h1>
+    <p class="adm-keys">a approve · r reject · f feature/unfeature · j/k or ←/→ move · u reload</p>
+    <form class="adm-token" data-token-form>
+      <label for="tok">token</label>
+      <input id="tok" type="password" autocomplete="off" data-token>
+      <button class="btn-quiet" type="submit">save</button>
+    </form>
+  </header>
+  <div class="adm-tabs" role="tablist" data-tabs>
+    <button role="tab" aria-selected="true" data-status="pending">pending</button>
+    <button role="tab" aria-selected="false" data-status="approved">approved</button>
+    <button role="tab" aria-selected="false" data-status="rejected">rejected</button>
+  </div>
+  <p class="adm-msg" role="status" data-msg></p>
+  <div class="adm-list" data-list></div>
+</main>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
