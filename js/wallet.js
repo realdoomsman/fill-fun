@@ -145,11 +145,12 @@
     show("none");
   }
 
-  // does the api know about wallets yet? a 404 means not yet: the row stays hidden, fills go on the wall only
+  // does the api know about wallets yet? /api/mint only exists on the wallet-aware api.
+  // (never probe /api/auth/nonce: each call creates a real nonce and counts against the per-ip cap)
   function probe() {
     if (supported != null) return Promise.resolve(supported);
-    return fetch(window.API_BASE + "/api/auth/nonce?wallet=11111111111111111111111111111111").then(function (r) {
-      supported = r.status !== 404 && r.status < 500;
+    return fetch(window.API_BASE + "/api/mint").then(function (r) {
+      supported = r.ok;
       return supported;
     }, function () { supported = false; return false; });
   }
