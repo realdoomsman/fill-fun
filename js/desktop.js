@@ -389,7 +389,7 @@
   // ---------- marquee ----------
 
   var track = $("[data-marquee]");
-  var BASE = ["a dog", "a frog", "ur rent", "the moon", "gm", "a banana", "nothing", "everything", "a feeling", "____"];
+  var BASE = ["a dog", "a frog", "ur rent", "the moon", "gm", "a banana", "the mona lisa", "an empty wall", "nothing", "everything", "a feeling", "____"];
   var words = BASE.slice();
   function buildMarquee() {
     track.textContent = "";
